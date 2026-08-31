@@ -1,7 +1,7 @@
 export type EventItem = {
   slug: string;
   title: string;
-  date: string; // ISO date, e.g. "2026-08-22"
+  date: string; // ISO date "2026-08-22" or month-only "2026-08"
   time?: string; // e.g. "3:00 PM – 6:00 PM"
   location: string;
   society?: "PES" | "CS" | "RAS" | "WIE" | "Branch";
@@ -16,11 +16,79 @@ export type EventItem = {
 
 export const events: EventItem[] = [
   {
+    slug: "sparkgen",
+    title: "SparkGen: AI/ML Workshops for High School Students",
+    date: "2026-08",
+    time: "Ongoing outreach",
+    location: "High schools across Nepal",
+    society: "Branch",
+    tags: ["Outreach", "AI/ML", "Workshop", "Education"],
+    summary:
+      "A long-term school outreach initiative designed to spark curiosity about Artificial Intelligence, Machine Learning, and emerging technologies among young minds across Nepal.",
+    description: [
+      "SparkGen is a long-term school outreach initiative designed to spark curiosity about Artificial Intelligence, Machine Learning, and emerging technologies among young minds across Nepal.",
+      "The program brings interactive, high-energy technology sessions directly to high schools, introducing students to concepts that often feel distant or inaccessible. Rather than focusing only on theory, SparkGen encourages students to explore, experiment, question, and build.",
+      "Our Vision — To ignite the spark of curiosity in 10,000+ young minds across Nepal and inspire the next generation of technology innovators.",
+      "Through school visits, hands-on workshops, interactive demonstrations, and gamified learning experiences, SparkGen aims to transform students from technology users into technology creators.",
+      "What Students Explore — Artificial Intelligence & Machine Learning: understanding how machines learn, recognize, predict, and make intelligent decisions.",
+      "Internet of Things — Connecting sensors, devices, and the physical world to digital intelligence.",
+      "Cloud Computing — Discovering the infrastructure powering modern applications and digital services.",
+      "Robotics & Automation — Bringing programming and logic to life through physical systems.",
+      "Cybersecurity & Data Privacy — Understanding how we protect our digital world.",
+      "Sustainable Technology — Exploring how technology can help build a cleaner and more sustainable future.",
+      "Beyond a Workshop — SparkGen is not designed as a one-time lecture. It is envisioned as a continuing technology outreach program that grows with schools and students.",
+      "The initiative aims to establish a presence in 30+ school computer labs, providing students with continued opportunities to explore AI/ML and emerging technologies through accessible learning resources and a gamified learning platform.",
+      "The SparkGen Philosophy — Spark curiosity. Explore technology. Build the future.",
+      "Every student begins with a question. SparkGen aims to give them the tools, exposure, and confidence to turn that curiosity into creation.",
+      "SparkGen — From Curious Minds to Future Innovators.",
+    ],
+    cover: "/events/2026/sparkgen/SparkGen.png",
+    status: "upcoming",
+  },
+  {
+    slug: "know-the-labs",
+    title: "Get to Know KU Research Labs",
+    date: "2026-08",
+    time: "Short-form series",
+    location: "Kathmandu University Research Labs",
+    society: "Branch",
+    tags: ["Research", "Labs", "Video", "Podcast"],
+    summary:
+      "A short-video and podcast series introducing Kathmandu University research laboratories and highlighting ongoing research and innovation across campus.",
+    description: [
+      "Get to Know KU Research Labs is an IEEE KU initiative that brings the university’s research ecosystem closer to students through short videos and conversations.",
+      "The series visits laboratories across Kathmandu University and shares accessible introductions to the people, facilities, and projects that shape research on campus.",
+      "Alongside the short-video format, the initiative includes a podcast focused on ongoing research and innovation at Kathmandu University, featuring researchers, faculty, and student innovators.",
+      "By combining visual lab profiles with thoughtful discussion, the program aims to demystify research pathways, encourage interdisciplinary curiosity, and help students discover where they can contribute.",
+      "Whether you are exploring a first research interest or looking for collaborators, Get to Know KU Research Labs offers a clear window into the work happening across the university.",
+    ],
+    cover: "/events/2026/Know-The-Labs/get_to_labs.jpg",
+    status: "upcoming",
+  },
+  {
+    slug: "research-and-project-initiation",
+    title: "Research and Project Initiation",
+    date: "2026-08",
+    location: "Kathmandu University",
+    society: "Branch",
+    tags: ["Research", "Projects", "Mentorship", "Innovation"],
+    summary:
+      "A structured program to help students begin research work and technical projects with guidance, peer collaboration, and clear next steps.",
+    description: [
+      "Research and Project Initiation is an IEEE KU program designed to help students move from curiosity to concrete research and project work.",
+      "The initiative supports participants in identifying meaningful problem statements, forming teams, connecting with mentors, and outlining practical plans for early-stage research and engineering projects.",
+      "Through guided sessions and collaborative discussion, students gain exposure to research culture, project planning, and interdisciplinary problem-solving within the Kathmandu University community.",
+      "Whether the goal is a laboratory contribution, an independent technical prototype, or a longer-term research pathway, the program provides a formal starting point for serious student-led work.",
+    ],
+    cover: "/events/2026/research-project/research-project.jpg",
+    status: "upcoming",
+  },
+  {
     slug: "hackforuhc-2026",
     title: "HackForUHC: Digital Innovation for openIMIS, HIB, and SSF",
     date: "2026-06-18",
     time: "9:00 AM onwards",
-    location: "Dhulikhel Resort, Dhulikhel, Nepal",
+    location: "Aagantuk Resort, Dhulikhel",
     society: "Branch",
     tags: ["Hackathon", "Digital Health", "openIMIS", "Healthcare"],
     summary:
@@ -87,6 +155,14 @@ export function getEventBySlug(slug: string) {
 }
 
 export function formatEventDate(iso: string) {
+  if (/^\d{4}-\d{2}$/.test(iso)) {
+    const [year, month] = iso.split("-").map(Number);
+    return new Date(year, month - 1, 1).toLocaleDateString("en-US", {
+      month: "short",
+      year: "numeric",
+    });
+  }
+
   return new Date(iso).toLocaleDateString("en-US", {
     month: "short",
     day: "numeric",

@@ -1,64 +1,79 @@
 import type { Metadata } from "next";
 import Avatar from "@/components/Avatar";
-import { membersByTier, tierLabels, Member } from "@/lib/data/team";
+import {
+  membersByTier,
+  membersByGroup,
+  tierLabels,
+  executiveGroups,
+  Member,
+} from "@/lib/data/team";
 
 export const metadata: Metadata = { title: "People" };
 
-function MemberName({ member, size }: { member: Member; size: "lg" | "sm" }) {
-  const nameClass =
-    size === "lg" ? "mt-2 text-h1 text-primary" : "font-medium text-primary";
-
-  return member.email ? (
-    <a href={`mailto:${member.email}`}>
-      <p className={nameClass}>{member.name}</p>
-    </a>
-  ) : (
-    <p className={nameClass}>{member.name}</p>
-  );
+function displayEmail(email: string) {
+  return email.replace("@", "(at)");
 }
 
-function MemberInfo({ member, size }: { member: Member; size: "lg" | "sm" }) {
+function MemberInfo({ member }: { member: Member }) {
+  const contactClass =
+    "mt-1 block text-body text-secondary transition-colors hover:text-tertiary";
+
   return (
-    <div className={size === "lg" ? "" : "mt-4"}>
+    <div>
       <span className="font-mono text-label uppercase text-tertiary">
         {member.position}
       </span>
 
-      <MemberName member={member} size={size} />
+      <p className="mt-2 text-h1 text-primary">{member.name}</p>
 
-      <p
-        className={
-          size === "lg"
-            ? "mt-1 text-body text-secondary"
-            : "mt-1 text-[0.85rem] text-secondary"
-        }
-      >
-        {member.department}
-      </p>
+      {member.department && (
+        <p className="mt-1 text-body text-secondary">{member.department}</p>
+      )}
+
+      {member.email && (
+        <a href={`mailto:${member.email}`} className={contactClass}>
+          {displayEmail(member.email)}
+        </a>
+      )}
+
+      {member.tel && (
+        <a href={`tel:${member.tel.replace(/\s/g, "")}`} className={contactClass}>
+          {member.tel}
+        </a>
+      )}
     </div>
   );
 }
 
 function FeaturedMember({ member }: { member: Member }) {
   return (
-    <div className="flex flex-col items-start gap-6 rounded-lg bg-surface p-8 sm:flex-row sm:items-center">
+    <div className="flex h-full flex-col items-start gap-6 rounded-lg bg-surface p-8 sm:flex-row sm:items-center">
       <Avatar name={member.name} src={member.avatar} size="lg" />
-      <MemberInfo member={member} size="lg" />
+      <MemberInfo member={member} />
     </div>
   );
 }
 
-function MemberCard({
-  member,
-  size,
-}: {
-  member: Member;
-  size: "md" | "sm" | "lg";
-}) {
+function FeaturedGrid({ members }: { members: Member[] }) {
   return (
-    <div className="flex flex-col items-center rounded-lg bg-surface p-6 text-center">
-      <Avatar name={member.name} src={member.avatar} size={size} />
-      <MemberInfo member={member} size="sm" />
+    <div className="mt-6 flex flex-wrap justify-center gap-4">
+      {members.map((member) => (
+        <div
+          key={member.name}
+          className="w-full min-w-0 md:w-[calc(50%-0.5rem)]"
+        >
+          <FeaturedMember member={member} />
+        </div>
+      ))}
+    </div>
+  );
+}
+
+function CommitteeListItem({ member }: { member: Member }) {
+  return (
+    <div className="rounded-lg border border-secondary/20 bg-surface px-6 py-5">
+      <p className="font-medium text-primary">{member.name}</p>
+      <p className="mt-1 text-body text-secondary">{member.department}</p>
     </div>
   );
 }
@@ -66,8 +81,6 @@ function MemberCard({
 export default function PeoplePage() {
   const advisor = membersByTier(0);
   const leadership = membersByTier(1);
-  const executive = membersByTier(2);
-  const coordinators = membersByTier(3);
   const committee = membersByTier(4);
 
   return (
@@ -95,12 +108,7 @@ export default function PeoplePage() {
           <p className="font-mono text-label uppercase text-secondary">
             {tierLabels[0].kicker}
           </p>
-
-          <div className="mt-6 grid gap-4 md:grid-cols-2">
-            {advisor.map((member) => (
-              <FeaturedMember key={member.name} member={member} />
-            ))}
-          </div>
+          <FeaturedGrid members={advisor} />
         </div>
       </section>
 
@@ -109,12 +117,7 @@ export default function PeoplePage() {
           <p className="font-mono text-label uppercase text-secondary">
             {tierLabels[1].kicker}
           </p>
-
-          <div className="mt-6 grid gap-4 md:grid-cols-2">
-            {leadership.map((member) => (
-              <FeaturedMember key={member.name} member={member} />
-            ))}
-          </div>
+          <FeaturedGrid members={leadership} />
         </div>
       </section>
 
@@ -124,24 +127,18 @@ export default function PeoplePage() {
             {tierLabels[2].kicker}
           </p>
 
-          <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {executive.map((member) => (
-              <MemberCard key={member.name} member={member} size="lg" />
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="border-b border-secondary/20">
-        <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 md:px-10 md:py-16">
-          <p className="font-mono text-label uppercase text-secondary">
-            {tierLabels[3].kicker}
-          </p>
-
-          <div className="mt-6 grid gap-4 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-4">
-            {coordinators.map((member) => (
-              <MemberCard key={member.name} member={member} size="lg" />
-            ))}
+          <div className="mt-10 space-y-12">
+            {executiveGroups.map((group) => {
+              const groupMembers = membersByGroup(group.id);
+              return (
+                <div key={group.id}>
+                  <h2 className="font-mono text-[0.95rem] font-bold tracking-[0.02em] text-primary">
+                    {group.title}
+                  </h2>
+                  <FeaturedGrid members={groupMembers} />
+                </div>
+              );
+            })}
           </div>
         </div>
       </section>
@@ -151,10 +148,14 @@ export default function PeoplePage() {
           <p className="font-mono text-label uppercase text-secondary">
             {tierLabels[4].kicker}
           </p>
+          <p className="mt-3 max-w-2xl text-body text-secondary">
+            Members of the General Committee support branch operations and
+            contribute to IEEE KU initiatives across departments.
+          </p>
 
-          <div className="mt-6 grid gap-4 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-4">
+          <div className="mt-8 grid gap-3 sm:grid-cols-2">
             {committee.map((member) => (
-              <MemberCard key={member.name} member={member} size="lg" />
+              <CommitteeListItem key={member.name} member={member} />
             ))}
           </div>
         </div>

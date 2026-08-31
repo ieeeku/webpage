@@ -11,6 +11,36 @@ const contactDetails = [
   { label: "Office hours", value: "Mon–Fri, 24/7 Online " },
 ];
 
+const leadershipContacts = [
+  {
+    name: "Sanjay Pahari",
+    role: "Co-Chair (Acting Chair)",
+    details: [
+      {
+        label: "Email",
+        value: "paharisanjay10(at)gmail.com",
+        href: "mailto:paharisanjay10@gmail.com",
+      },
+      {
+        label: "Contact",
+        value: "+977-9806677998",
+        href: "tel:+9779806677998",
+      },
+    ],
+  },
+  {
+    name: "James Bhattarai",
+    role: "Chair",
+    details: [
+      {
+        label: "Contact",
+        value: "+977-9863184471",
+        href: "tel:+9779863184471",
+      },
+    ],
+  },
+];
+
 export default function ContactPage() {
   return (
     <main>
@@ -43,7 +73,9 @@ export default function ContactPage() {
                     {item.value}
                   </a>
                 ) : (
-                  <p className="mt-1 text-[1rem] text-primary sm:text-[1.05rem]">{item.value}</p>
+                  <p className="mt-1 text-[1rem] text-primary sm:text-[1.05rem]">
+                    {item.value}
+                  </p>
                 )}
               </div>
             ))}
@@ -69,6 +101,50 @@ export default function ContactPage() {
             <p className="mt-1 text-secondary">
               <span className="text-primary">→</span> Response time: within 3 working days
             </p>
+          </div>
+        </div>
+      </section>
+
+      <section className="border-b border-secondary/20">
+        <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 md:px-10 md:py-16">
+          <p className="font-mono text-label uppercase text-secondary">
+            // Branch leadership
+          </p>
+          <h2 className="mt-3 text-h1 text-primary">Reach the chairs.</h2>
+          <p className="mt-3 max-w-lg text-body text-secondary">
+            For direct inquiries, you may also contact the Chair and Co-Chair.
+          </p>
+
+          <div className="mt-8 grid gap-4 sm:grid-cols-2">
+            {leadershipContacts.map((person) => (
+              <div
+                key={person.name}
+                className="rounded-lg bg-surface px-6 py-6 sm:px-8 sm:py-8"
+              >
+                <p className="text-h1 text-primary">{person.name}</p>
+                <div className="mt-4 space-y-3">
+                  <div>
+                    <p className="font-mono text-label uppercase text-secondary">
+                      Designation
+                    </p>
+                    <p className="mt-1 text-[1.05rem] text-primary">{person.role}</p>
+                  </div>
+                  {person.details.map((detail) => (
+                    <div key={detail.label}>
+                      <p className="font-mono text-label uppercase text-secondary">
+                        {detail.label}
+                      </p>
+                      <a
+                        href={detail.href}
+                        className="mt-1 block text-[1.05rem] text-primary transition-colors hover:text-tertiary"
+                      >
+                        {detail.value}
+                      </a>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            ))}
           </div>
         </div>
       </section>
