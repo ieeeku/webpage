@@ -1,9 +1,11 @@
 import Link from "next/link";
 import EventCard from "./EventCard";
-import { getUpcomingEvents } from "@/lib/data/events";
+import { getPastEvents, getUpcomingEvents } from "@/lib/data/events";
 
 export default function EventsTeaser() {
-  const events = getUpcomingEvents(3);
+  const past = getPastEvents(3);
+  const upcoming = getUpcomingEvents(3);
+  const events = [...past, ...upcoming];
 
   return (
     <section className="border-b border-secondary/20">
@@ -11,7 +13,7 @@ export default function EventsTeaser() {
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
             <p className="font-mono text-label uppercase text-tertiary">
-              # Upcoming
+              # Events
             </p>
             <h2 className="mt-3 text-h1 text-primary">On the calendar.</h2>
           </div>
@@ -31,7 +33,7 @@ export default function EventsTeaser() {
           </div>
         ) : (
           <p className="mt-8 text-body text-secondary">
-            No upcoming events yet. Check the full events page for past highlights.
+            No events yet. Check back soon.
           </p>
         )}
       </div>

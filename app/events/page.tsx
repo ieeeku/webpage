@@ -24,7 +24,22 @@ export default function EventsPage() {
         </div>
       </section>
 
-      <section className="border-b border-secondary/20">
+      {past.length > 0 && (
+        <section className="border-b border-secondary/20">
+          <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 md:px-10 md:py-20">
+            <p className="font-mono text-label uppercase text-secondary">
+              Past — {past.length}
+            </p>
+            <div className="mt-6 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+              {past.map((event) => (
+                <EventCard key={event.slug} event={event} />
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      <section>
         <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 md:px-10 md:py-20">
           <p className="font-mono text-label uppercase text-secondary">
             Upcoming — {upcoming.length}
@@ -42,21 +57,6 @@ export default function EventsPage() {
           )}
         </div>
       </section>
-
-      {past.length > 0 && (
-        <section>
-          <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 md:px-10 md:py-20">
-            <p className="font-mono text-label uppercase text-secondary">
-              Past — {past.length}
-            </p>
-            <div className="mt-6 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
-              {past.map((event) => (
-                <EventCard key={event.slug} event={event} />
-              ))}
-            </div>
-          </div>
-        </section>
-      )}
     </main>
   );
 }

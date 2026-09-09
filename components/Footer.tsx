@@ -1,4 +1,3 @@
-import Link from "next/link";
 import IeeeSBKU from "./IeeeSBKU";
 
 const quickLinks = [
@@ -36,12 +35,14 @@ export function MembershipCall() {
               No prior experience required — just curiosity.
               </p>
             </div>
-            <Link
-              href="/contact"
+            <a
+              href="https://forms.gle/16SqNDeeCRZRkiPx6"
+              target="_blank"
+              rel="noopener noreferrer"
               className="w-full rounded-md bg-tertiary px-6 py-3 text-center font-mono text-label uppercase text-on-primary transition-opacity hover:opacity-90 sm:w-auto"
             >
               Apply now
-            </Link>
+            </a>
           </div>
         </div>
     </div>

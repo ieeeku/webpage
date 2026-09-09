@@ -17,24 +17,24 @@ export type Member = {
 // Tier 4 — General committee members
 export const members: Member[] = [
   {
-    name: "Prof. Dr. Rabindra Bista",
+    name: "Prof. Rabindra Bista, PhD",
     position: "Branch Counselor",
     department: "Department of Computer Science and Engineering",
-    avatar: "/teams/advisors/prof-rabindra-bista.png",
+    avatar: "/teams/advisors/rabindra-sir.jpg",
     tier: 0,
   },
   {
-    name: "A. Prof. Dr. Rajani Chulyadyo",
-    position: "Advisor",
-    department: "Department of Computer Science and Engineering",
-    avatar: "/teams/advisors/a-prof-rajani-chulyadyo.png",
-    tier: 0,
-  },
-  {
-    name: "Prof. Dr. Ram Kaji Budhathoki",
+    name: "Prof. Ram Kaji Budhathoki PhD",
     position: "Advisor",
     department: "Department of Electrical and Electronics Engineering",
     avatar: "/teams/advisors/prof-ram-kaji-budhathoki.png",
+    tier: 0,
+  },
+  {
+    name: "Asst. Prof. Rajani Chulyadyo, PhD",
+    position: "Advisor",
+    department: "Department of Computer Science and Engineering",
+    avatar: "/teams/advisors/a-prof-rajani-chulyadyo.png",
     tier: 0,
   },
   {

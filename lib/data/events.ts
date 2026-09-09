@@ -15,7 +15,50 @@ export type EventItem = {
 };
 
 export const events: EventItem[] = [
+{
+  slug: "sparkgen_kuhs",
+  title: "SparkGen at KUHS: Inspiring the Next Generation of Innovators",
+  date: "2026-09-03",
+  time: "Ongoing outreach",
+  location: "Kathmandu University High School",
+  society: "Branch",
+  tags: ["Outreach", "AI/ML", "Workshop", "Education"],
+
+  summary:
+    "A long-term school outreach initiative by IEEE Kathmandu University designed to spark curiosity about AI, Machine Learning, and emerging technologies among the next generation of innovators.",
+
+description: [
+  "IEEE Kathmandu University launched SparkGen — Inspiring the Next Generation of Innovators — with its first session at Kathmandu University High School on September 3, 2026.",
+
+  "The session brought together around 30 students from Grades 9–12 for an interactive introduction to Artificial Intelligence and Machine Learning, focusing on how machines learn from data and make predictions.",
+
+  "Students explored AI through real-world examples, followed by a hands-on Linear Regression experiment that introduced predictions, error, Mean Squared Error (MSE), and model improvement.",
+
+  "The session also introduced underfitting, overfitting, and gradient descent, connecting mathematical concepts such as equations, graphs, error, and optimization with real-world Machine Learning.",
+
+  "Rather than being a conventional lecture, the session encouraged students to explore, experiment, and understand AI by doing. It was designed to help students see how the mathematics they learn in the classroom becomes the foundation for technologies shaping the world around them.",
+
+  "The KUHS session marks the beginning of SparkGen's broader school outreach journey — an initiative by IEEE Kathmandu University to bring emerging technologies closer to young minds and inspire students to move from being technology users to becoming technology creators.",
+
+  "Spark curiosity. Explore technology. Build the future."
+],
+
+    cover: "/events/2026/sparkgen/kuhs/kuhs_cover.png",
+gallery: [
+  "/events/2026/sparkgen/kuhs/20260903_111355.jpg",
+  "/events/2026/sparkgen/kuhs/20260903_112817.jpg",
+  "/events/2026/sparkgen/kuhs/20260903_115110.jpg",
+  "/events/2026/sparkgen/kuhs/20260903_125015.jpg",
+  "/events/2026/sparkgen/kuhs/PXL_20260903_061741032.jpg",
+  "/events/2026/sparkgen/kuhs/PXL_20260903_063048893.jpg",
+  "/events/2026/sparkgen/kuhs/PXL_20260903_063829593.jpg",
+  "/events/2026/sparkgen/kuhs/PXL_20260903_064417210.jpg",
+  "/events/2026/sparkgen/kuhs/PXL_20260903_065014320.jpg",
+],
+    status: "past",
+},
   {
+
     slug: "sparkgen",
     title: "SparkGen: AI/ML Workshops for High School Students",
     date: "2026-08",
@@ -144,10 +187,11 @@ export function getUpcomingEvents(limit?: number) {
   return typeof limit === "number" ? upcoming.slice(0, limit) : upcoming;
 }
 
-export function getPastEvents() {
-  return events
+export function getPastEvents(limit?: number) {
+  const past = events
     .filter((e) => e.status === "past")
     .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
+  return typeof limit === "number" ? past.slice(0, limit) : past;
 }
 
 export function getEventBySlug(slug: string) {
