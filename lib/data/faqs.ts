@@ -62,7 +62,7 @@ export const faqs: Faq[] = [
   {
     question: "How can I contact IEEE KU?",
     answer:
-      "You can contact IEEE KU through our official branch email at ieeekusb@ku.edu.np. You may also reach Co-Chair Sanjay Pahari at paharisanjay10@gmail.com or +977-9806677998, and Chair James Bhattarai at +977-9863184471.",
+      "You can contact IEEE KU through our official branch email at ieeesb@ku.edu.np. You may also reach Co-Chair Sanjay Pahari at paharisanjay10@gmail.com or +977-9806677998, and Chair James Bhattarai at +977-9863184471.",
   },
   {
     question: "Where is IEEE KU located?",

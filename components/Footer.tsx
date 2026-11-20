@@ -90,10 +90,10 @@ export default function Footer() {
               <li>Kathmandu University, Dhulikhel, Nepal</li>
               <li>
                 <a
-                  href="mailto:ieeekusb@ku.edu.np"
+                  href="mailto:ieeesb@ku.edu.np"
                   className="transition-colors hover:text-tertiary"
                 >
-                  ieeekusb@ku.edu.np
+                  ieeesb@ku.edu.np
                 </a>
               </li>
             </ul>

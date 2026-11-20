@@ -58,6 +58,36 @@ gallery: [
     status: "past",
 },
   {
+    slug: "sparkgen_malpi",
+    title: "SparkGen at Malpi: AI/ML Session for Class 10 Students",
+    date: "2026-09-30",
+    time: "1-hour session",
+    location: "Malpi International School, Panauti",
+    society: "Branch",
+    tags: ["Outreach", "AI/ML", "Workshop", "Education"],
+    summary:
+      "Continuing the SparkGen initiative, IEEE KU Student Branch delivered an hour-long introductory session on AI/ML to Class 10 students at Malpi International School, Panauti.",
+    description: [
+      "On September 30, IEEE KU Student Branch delivered an hour-long session on AI/ML at Malpi International School, Panauti, as a continuation of the SparkGen initiative.",
+      "The short, fundamentals-focused lecture aimed to spark curiosity about Artificial Intelligence and Machine Learning among Class 10 students.",
+      "Topics covered included a dogs-and-cats classification analogy, real-world applications of AI/ML, and Linear Regression through hands-on math problem solving with lines, slopes, intercepts, weights, and bias.",
+      "Students also took part in a live Teachable Machine demo and were introduced to key AI/ML terminology.",
+      "Thanks to Sanjay Pahari, Utkrist Neupane, and Safal Shrestha for making the workshop a success, and to the teachers of Malpi International School for providing this opportunity.",
+    ],
+    cover: "/events/2026/sparkgen/malpi/malpi_7.jpg",
+    gallery: [
+      "/events/2026/sparkgen/malpi/malpi_1.jpg",
+      "/events/2026/sparkgen/malpi/malpi_2.jpg",
+      "/events/2026/sparkgen/malpi/malpi_3.jpg",
+      "/events/2026/sparkgen/malpi/malpi_4.jpg",
+      "/events/2026/sparkgen/malpi/malpi_5.jpg",
+      "/events/2026/sparkgen/malpi/malpi_6.jpg",
+      "/events/2026/sparkgen/malpi/malpi_8.jpg",
+      "/events/2026/sparkgen/malpi/malpi_9.jpg",
+    ],
+    status: "past",
+  },
+  {
 
     slug: "sparkgen",
     title: "SparkGen: AI/ML Workshops for High School Students",

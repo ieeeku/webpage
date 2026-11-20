@@ -6,7 +6,7 @@ import { MembershipCall } from "@/components/Footer";
 export const metadata: Metadata = { title: "Contact & FAQs" };
 
 const contactDetails = [
-  { label: "Email", value: "ieeekusb@ku.edu.np", href: "mailto:ieeekusb@ku.edu.np" },
+  { label: "Email", value: "ieeesb@ku.edu.np", href: "mailto:ieeesb@ku.edu.np" },
   { label: "Location", value: "Kathmandu University, Dhulikhel" },
   { label: "Office hours", value: "Mon–Fri, 24/7 Online " },
 ];
@@ -81,7 +81,7 @@ export default function ContactPage() {
             ))}
 
             <a
-              href="mailto:ieeekusb@ku.edu.np?subject=Membership%20Application"
+              href="mailto:ieeesb@ku.edu.np?subject=Membership%20Application"
               className="inline-block rounded-md bg-tertiary px-6 py-3 font-mono text-label uppercase text-on-primary transition-opacity hover:opacity-90"
             >
               Apply for membership
