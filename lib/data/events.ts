@@ -12,9 +12,66 @@ export type EventItem = {
   gallery?: string[]; // additional asset paths
   registerUrl?: string;
   status: "upcoming" | "past";
+  speaker?: string;
+  poster?: string; // full portrait poster, shown uncropped on the detail page and spotlight
+  speakerNote?: { quote: string; author: string };
+  topics?: string[]; // session outline, titles only
 };
 
 export const events: EventItem[] = [
+  {
+    slug: "beyond-classical-computing",
+    title: "Beyond Classical Computing: The Quantum World",
+    date: "2026-12-02",
+    time: "7:45 PM NPT · 9:00 AM EST",
+    location: "Online via Zoom",
+    society: "Branch",
+    tags: ["Guest Lecture", "Quantum Computing", "Webinar", "MIT"],
+    speaker: "Max Hays, Research Scientist at MIT (RLE, EQuS Group)",
+    summary:
+      "What comes after AI? A beginner-friendly guest lecture by Max Hays (MIT) on qubits, superposition, entanglement, quantum algorithms and how quantum computing could shape the future of AI and technology.",
+    description: [
+      "What comes after AI? Could quantum computing be the next frontier?",
+      "Get ready for “Beyond Classical Computing: The Quantum World,” a beginner-friendly guest lecture introducing the fascinating world of quantum computing. Explore foundational concepts such as qubits, superposition, entanglement, and quantum algorithms, and discover how quantum computing could shape the future of AI and technology.",
+      "Speaker: Max Hays, Research Scientist at MIT, Research Laboratory of Electronics, Engineering Quantum Systems (EQuS) Group.",
+      "No prior knowledge of quantum computing required. Open to undergraduate students across Nepal.",
+      "Registration is now open. Registered participants will receive further updates and the Zoom session link by email.",
+      "Organized by IEEE Student Branch, Kathmandu University.",
+    ],
+    cover: "/events/2026/quantum/cover.jpg",
+    poster: "/events/2026/quantum/poster.jpg",
+    speakerNote: {
+      quote:
+        "People should feel free to interrupt me. I much prefer a conversation to just lecturing.",
+      author: "Max Hays",
+    },
+    topics: [
+      "What is a quantum computer?",
+      "Why do we care?",
+      "History of quantum computing",
+      "The building blocks of computers: bits and qubits",
+      "Overview of superconducting circuit qubits",
+      "Charge and flux qubits: transmon and fluxonium",
+      "Superconducting quantum computers",
+      "The weirdness of superposition",
+      "Why do we want a quantum computer?",
+      "Hardware for quantum computers",
+      "Two types of errors: bit flips and phase flips",
+      "Outline: how can we make better qubits?",
+      "Let's hear from Doctor Quantum",
+      "Quantum computing with photons",
+      "Why does all this weirdness make quantum computers useful?",
+      "Our current computers can't simulate the real (quantum) world",
+      "Quantum computers will break encryption protocols, but they will provide unbreakable encryption",
+      "Why don't (good) quantum computers already exist?",
+      "Error correction: the repetition code",
+      "Error correction: the surface code",
+      "Types of qubits",
+      "In the lab",
+    ],
+    registerUrl: "https://forms.gle/cB18XGnatByZCzrp8",
+    status: "upcoming",
+  },
 {
   slug: "sparkgen_kuhs",
   title: "SparkGen at KUHS: Inspiring the Next Generation of Innovators",

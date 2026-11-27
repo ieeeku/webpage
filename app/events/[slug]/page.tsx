@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import MediaCover from "@/components/MediaCover";
+import { SpeakerNote, TopicList } from "@/components/EventSpotlight";
 import { events, getEventBySlug, formatEventDate } from "@/lib/data/events";
 
 export function generateStaticParams() {
@@ -37,13 +38,22 @@ export default function EventDetailPage({
       </div>
 
       <article className="mx-auto max-w-4xl px-4 py-8 sm:px-6 md:px-10">
-        <MediaCover
-          src={event.cover}
-          alt={event.title}
-          label={event.title}
-          kicker={event.society ?? "Branch"}
-          className="aspect-[16/9] w-full rounded-lg"
-        />
+        {event.poster ? (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img
+            src={event.poster}
+            alt={`${event.title} poster`}
+            className="mx-auto w-full max-w-xl rounded-lg border border-secondary/20"
+          />
+        ) : (
+          <MediaCover
+            src={event.cover}
+            alt={event.title}
+            label={event.title}
+            kicker={event.society ?? "Branch"}
+            className="aspect-[16/9] w-full rounded-lg"
+          />
+        )}
 
         <div className="mt-8 flex flex-wrap items-center gap-3">
           <span className="font-mono text-label uppercase text-tertiary">
@@ -65,6 +75,11 @@ export default function EventDetailPage({
         <p className="mt-2 font-mono text-[0.78rem] uppercase tracking-[0.02em] text-secondary">
           {event.location}
         </p>
+        {event.speaker && (
+          <p className="mt-2 text-body text-primary">
+            <span className="text-secondary">Speaker:</span> {event.speaker}
+          </p>
+        )}
 
         <div className="mt-8 space-y-4">
           {event.description.map((paragraph, i) => (
@@ -73,6 +88,12 @@ export default function EventDetailPage({
             </p>
           ))}
         </div>
+
+        {event.speakerNote && (
+          <SpeakerNote note={event.speakerNote} className="mt-8" />
+        )}
+
+        {event.topics && <TopicList topics={event.topics} className="mt-6" />}
 
         <div className="mt-6 flex flex-wrap gap-2">
           {event.tags.map((tag) => (
@@ -105,9 +126,11 @@ export default function EventDetailPage({
         {event.status === "upcoming" && event.registerUrl && (
           <a
             href={event.registerUrl}
+            target="_blank"
+            rel="noopener noreferrer"
             className="mt-10 inline-block rounded-md bg-tertiary px-6 py-3 font-mono text-label uppercase text-on-primary transition-opacity hover:opacity-90"
           >
-            Register interest
+            Register now
           </a>
         )}
       </article>
