@@ -16,6 +16,7 @@ export type EventItem = {
   poster?: string; // full portrait poster, shown uncropped on the detail page and spotlight
   speakerNote?: { quote: string; author: string };
   topics?: string[]; // session outline, titles only
+  slides?: boolean; // has a deck at /events/<slug>/slides
 };
 
 export const events: EventItem[] = [
@@ -35,10 +36,17 @@ export const events: EventItem[] = [
       "Get ready for “Beyond Classical Computing: The Quantum World,” a beginner-friendly guest lecture introducing the fascinating world of quantum computing. Explore foundational concepts such as qubits, superposition, entanglement, and quantum algorithms, and discover how quantum computing could shape the future of AI and technology.",
       "Speaker: Max Hays, Research Scientist at MIT, Research Laboratory of Electronics, Engineering Quantum Systems (EQuS) Group.",
       "No prior knowledge of quantum computing required. Open to undergraduate students across Nepal.",
-      "Registration is now open. Registered participants will receive further updates and the Zoom session link by email.",
+      "The lecture took place on December 2, 2026, at the announced time, 7:45 PM NPT (9:00 AM EST), on Zoom. It drew 180+ registrations, including 80+ from outside Nepal.",
       "Organized by IEEE Student Branch, Kathmandu University.",
     ],
     cover: "/events/2026/quantum/cover.jpg",
+    gallery: [
+      "/events/2026/quantum/webinar/webinar-1.jpg",
+      "/events/2026/quantum/webinar/webinar-2.jpg",
+      "/events/2026/quantum/webinar/webinar-3.jpg",
+      "/events/2026/quantum/webinar/webinar-4.jpg",
+    ],
+    slides: true,
     poster: "/events/2026/quantum/poster.jpg",
     speakerNote: {
       quote:
@@ -69,8 +77,7 @@ export const events: EventItem[] = [
       "Types of qubits",
       "In the lab",
     ],
-    registerUrl: "https://forms.gle/cB18XGnatByZCzrp8",
-    status: "upcoming",
+    status: "past",
   },
 {
   slug: "sparkgen_kuhs",

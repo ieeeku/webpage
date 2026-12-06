@@ -95,6 +95,15 @@ export default function EventDetailPage({
 
         {event.topics && <TopicList topics={event.topics} className="mt-6" />}
 
+        {event.slides && (
+          <Link
+            href={`/events/${event.slug}/slides`}
+            className="mt-6 inline-block rounded-md bg-tertiary px-6 py-3 font-mono text-label uppercase text-on-primary transition-opacity hover:opacity-90"
+          >
+            View slides →
+          </Link>
+        )}
+
         <div className="mt-6 flex flex-wrap gap-2">
           {event.tags.map((tag) => (
             <span
